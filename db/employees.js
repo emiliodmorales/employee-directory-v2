@@ -24,5 +24,17 @@ export function getRandomEmployee() {
   return employees[randomIndex];
 }
 
+/**
+ * Adds a new employee to the database
+ * The employee ID is automatically assigned
+ * @param {string} name
+ * @returns The new employee object
+ */
+export function addEmployee(name) {
+  const employee = { id: employees.length, name };
+  employees.push(employee);
+  return employee;
+}
+
 /* WARNING: this must remain the default export in order for the tests to work! */
 export default employees;
