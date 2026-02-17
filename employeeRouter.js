@@ -36,10 +36,8 @@ employeeRouter.get("/:id", (req, res) => {
 });
 
 employeeRouter.post("/", (req, res) => {
-  if (!req.body) return res.status(400).send("Invalid request body");
-  console.log(req.body);
-
   const { name } = req.body;
+  if (!name) return res.status(400).send("Invalid request body");
   const employee = addEmployee(name);
 
   return res.status(201).send(employee);
