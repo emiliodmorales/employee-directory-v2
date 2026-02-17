@@ -1,4 +1,9 @@
-import { getEmployee, getEmployees, getRandomEmployee } from "#db/employees";
+import {
+  addEmployee,
+  getEmployee,
+  getEmployees,
+  getRandomEmployee,
+} from "#db/employees";
 
 import { Router } from "express";
 
@@ -28,6 +33,16 @@ employeeRouter.get("/:id", (req, res) => {
   }
 
   res.send(employee);
+});
+
+employeeRouter.post("/", (req, res) => {
+  if (!req.body) return res.status(400).send("Invalid request body");
+  console.log(req.body);
+
+  const { name } = req.body;
+  const employee = addEmployee(name);
+
+  return res.status(201).send(employee);
 });
 
 export default employeeRouter;
