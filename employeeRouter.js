@@ -1,18 +1,19 @@
-import employees from "#db/employees";
+import { getEmployee, getEmployees, getRandomEmployee } from "#db/employees";
 
 import { Router } from "express";
 
 const employeeRouter = Router();
 
 employeeRouter.get("/", (req, res) => {
+  const employees = getEmployees();
   res.send(employees);
 });
 
 // Note: this middleware has to come first! Otherwise, Express will treat
 // "random" as the argument to the `id` parameter of /employees/:id.
 employeeRouter.get("/random", (req, res) => {
-  const randomIndex = Math.floor(Math.random() * employees.length);
-  res.send(employees[randomIndex]);
+  const employee = getRandomEmployee();
+  res.send(employee);
 });
 
 employeeRouter.get("/:id", (req, res) => {
@@ -20,7 +21,7 @@ employeeRouter.get("/:id", (req, res) => {
 
   // req.params are always strings, so we need to convert `id` into a number
   // before we can use it to find the employee
-  const employee = employees.find((e) => e.id === +id);
+  const employee = getEmployee(+id);
 
   if (!employee) {
     return res.status(404).send("Employee not found");
